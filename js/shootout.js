@@ -38,7 +38,7 @@ goalmouth.addEventListener("click", e => {
   // the ball flies to where you clicked
   shotBall.style.left = x + "%";
   shotBall.style.bottom = (100 - y) + "%";
-  shotBall.style.fontSize = "1.4rem";
+  shotBall.style.width = "28px";      // smaller = further away
 
   const saved = diveZone === aimZone && !topCorner;
 
@@ -47,9 +47,9 @@ goalmouth.addEventListener("click", e => {
     shoot.taken++;
     if (saved) {
       dot.classList.add("out");
-      dot.textContent = "✕";
+      dot.textContent = "×";
       play("save");
-      shootResult.textContent = ["Saved! He read that one.", "Denied! Try the corners.", "Ohhh, straight at him."][Math.floor(Math.random() * 3)];
+      shootResult.textContent = ["Saved. He read that one.", "Denied. Try the corners.", "Straight at him."][Math.floor(Math.random() * 3)];
     } else {
       dot.classList.add("in");
       dot.textContent = "✓";
@@ -61,7 +61,7 @@ goalmouth.addEventListener("click", e => {
       play("net");
       play("goal");
       confetti(25);
-      shootResult.textContent = topCorner ? "TOP BINS! No keeper alive saves that." : "GOAL! Skill unlocked ↓";
+      shootResult.textContent = topCorner ? "Top bins. Unstoppable." : "Goal. Skill unlocked.";
     }
     setTimeout(resetShot, 1100);
   }, 450);
@@ -72,7 +72,7 @@ function resetShot() {
   shotBall.style.transition = "none";
   shotBall.style.left = "50%";
   shotBall.style.bottom = "-60px";
-  shotBall.style.fontSize = "2.2rem";
+  shotBall.style.width = "46px";
   void shotBall.offsetWidth;
   shotBall.style.transition = "";
 
@@ -85,8 +85,8 @@ function resetShot() {
   if (shoot.taken === 5) {
     play("fulltime");
     shootResult.textContent = shoot.scored === 5
-      ? "5 / 5. Perfect. Sign him up."
-      : `You scored ${shoot.scored} / 5. ${shoot.scored >= 3 ? "We win the shootout!" : "The keeper had a good night."}`;
+      ? "5 out of 5. Sign him up."
+      : `${shoot.scored} out of 5. ${shoot.scored >= 3 ? "We win the shootout." : "The keeper had a good night."}`;
     againBtn.hidden = false;
   }
 }
