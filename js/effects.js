@@ -2,7 +2,7 @@
    effects.js · celebration effects used all over the site
    ========================================================= */
 
-// a pill message that pops up from the bottom of the screen
+// a message held up like a referee's card (styled in base.css)
 let toastTimer;
 function showToast(message, ms = 2200) {
   const toast = document.querySelector("#toast");
@@ -12,12 +12,12 @@ function showToast(message, ms = 2200) {
   toastTimer = setTimeout(() => (toast.hidden = true), ms);
 }
 
-// little round confetti in the site colours
+// ticker tape that falls from the top of the screen
 function confetti(amount) {
-  const colours = ["#ffd43b", "#ff6b6b", "#74c0fc", "#69db7c", "#b197fc", "#ffffff"];
+  const colours = ["#f2c230", "#c23b22", "#f4efe2", "#2f5d9e", "#2f8f46"];
   for (let i = 0; i < amount; i++) {
     const c = document.createElement("span");
-    c.className = "confetti";
+    c.className = "tape";
     c.style.left = Math.random() * 100 + "vw";
     c.style.background = colours[i % colours.length];
     c.style.animationDuration = 1.8 + Math.random() * 1.8 + "s";
