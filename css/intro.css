@@ -33,6 +33,7 @@
 
 .skip {
   position: absolute;
+  z-index: 2;            /* stay clickable above the title card */
   top: 16px;
   right: 16px;
   background: transparent;
