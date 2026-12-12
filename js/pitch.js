@@ -40,16 +40,30 @@ squad.forEach(p => {
   field.appendChild(btn);
 });
 
-// move every player to their spot (again when the window is resized)
+// move every player to their spot (again when the window is resized).
+// Before kick-off they all wait in the tunnel, just below the pitch.
+let walkedOn = false;
 function placePlayers() {
   squad.forEach(p => {
-    const s = spot(p);
+    const s = walkedOn ? spot(p) : { left: 50, top: 115 };
     p.el.style.left = s.left + "%";
     p.el.style.top = s.top + "%";
   });
 }
 placePlayers();
 window.addEventListener("resize", placePlayers);
+
+// called by motion.js when the pitch scrolls into view:
+// the players run out one after another (the CSS transition does the running)
+function walkOn() {
+  if (walkedOn) return;
+  walkedOn = true;
+  squad.forEach((p, i) => (p.el.style.transitionDelay = i * 0.09 + "s"));
+  placePlayers();
+  play("whistle");
+  // after they arrive, remove the delay so later moves happen straight away
+  setTimeout(() => squad.forEach(p => (p.el.style.transitionDelay = "0s")), 2000);
+}
 
 function moveBall(left, top) {
   ball.style.left = left + "%";
