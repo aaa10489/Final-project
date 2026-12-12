@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Abdulla Alzaabi · Starting XI</title>
-  <meta name="description" content="Abdulla Alzaabi's Communications Lab portfolio, played out as a football match.">
+  <meta name="description" content="Abdulla Alzaabi's Communications Lab portfolio, made like a matchday programme.">
   <link rel="icon" href="assets/logos/crest.svg">
 
-  <!-- Fonts: Fredoka (rounded headings) + Nunito (body), from Google Fonts -->
+  <!-- Fonts from Google Fonts: Anton (headlines), Space Mono (labels), Caveat (handwritten notes).
+       Body text is Times New Roman, which every computer already has. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <!-- one stylesheet per part of the site -->
   <link rel="stylesheet" href="css/base.css">
@@ -23,230 +24,234 @@
 </head>
 <body class="locked">
 
-  <!-- ============ 1. KICK-OFF SCREEN ============
+  <!-- ============ 1. KICK-OFF: a match ticket ============
        Browsers only allow sound after a click, so this first
        click switches the audio on and starts the intro. -->
   <div id="kickoff" class="kickoff">
-    <div class="kickoff-box">
+    <div class="ticket">
       <img src="assets/logos/crest.svg" alt="Alzaabi FC crest">
-      <p class="eyebrow">Communications Lab · Fall 2026</p>
-      <h1>Abdulla's<br><span>Starting XI</span></h1>
-      <p>Eleven players. Four projects. One season. Turn your sound on.</p>
-      <button id="kickoff-btn" class="pill big">⚽ Kick off</button>
-      <button id="kickoff-quiet" class="link-btn">or watch without sound</button>
+      <p class="label">Admission · Fall 2026 · Arts Center C3</p>
+      <h1>Starting XI</h1>
+      <p>The Communications Lab portfolio of Abdulla Alzaabi.</p>
+      <div class="tear"></div>
+      <button id="kickoff-btn" class="pill big">Kick off (sound on)</button>
+      <button id="kickoff-quiet" class="text-btn">or come in without sound</button>
     </div>
   </div>
 
-  <!-- ============ 2. STADIUM INTRO (drawn by intro.js) ============ -->
+  <!-- ============ 2. STADIUM INTRO (p5.js draws it, see js/intro.js) ============ -->
   <div id="intro" class="intro" hidden>
-    <canvas id="intro-canvas"></canvas>
     <p id="commentary" class="commentary"></p>
-    <button id="skip-intro" class="pill skip">Skip intro ⏭</button>
+    <button id="skip-intro" class="pill skip">Skip intro</button>
     <div id="intro-title" class="intro-title">
       <img src="assets/logos/crest.svg" alt="">
-      <h1>ABDULLA<span>ALZAABI</span></h1>
-      <p>Starting XI · Communications Lab 2026</p>
-      <button id="enter-stadium" class="pill big">Enter the stadium →</button>
+      <h1>Abdulla Alzaabi</h1>
+      <p class="label">Starting XI · Communications Lab 2026</p>
+      <button id="enter-stadium" class="pill big">Enter the stadium</button>
     </div>
   </div>
 
-  <!-- ============ HEADER: crest, tabs, scoreboard + news ticker ============ -->
+  <!-- ============ HEADER: name, tabs, scoreboard + ticker ============ -->
   <header class="site-head">
     <div class="topbar">
-      <a href="#home" class="logo">
-        <img src="assets/logos/crest.svg" alt="">
-        <span>ABDULLA<span>ALZAABI</span></span>
-      </a>
+      <a href="#home" class="logo"><img src="assets/logos/crest.svg" alt="">Alzaabi FC</a>
 
       <nav class="tabs" aria-label="Sections">
         <a href="#pitch" class="tab">Pitch</a>
-        <a href="#reports" class="tab">Match reports</a>
+        <a href="#reports" class="tab">Reports</a>
         <a href="#penalties" class="tab">Penalties</a>
         <a href="#dressing-room" class="tab">Dressing room</a>
         <a href="#transfer" class="tab">Transfers</a>
       </nav>
 
       <div class="topbar-right">
-        <!-- goals go up each time you open one of the four projects on the pitch -->
-        <div class="scoreboard" aria-live="polite">
-          <span>ABDULLA</span>
-          <b id="goals">0</b><i>–</i><b>0</b>
-          <span>BUGS</span>
-          <em id="minute">1'</em>
-        </div>
-        <button id="sound-btn" class="round-btn" aria-label="Sound on or off" title="Sound">🔊</button>
+        <!-- the first number goes up each time you open one of the four projects -->
+        <div class="scoreboard" aria-live="polite">ABD <b id="goals">0</b>–<b>0</b> BUGS · <span id="minute">1'</span></div>
+        <button id="sound-btn" class="sound-btn">Sound: on</button>
       </div>
     </div>
 
-    <!-- the track is written twice so the loop never shows a gap -->
+    <!-- the text is written twice so the loop never shows a gap -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span><b>BREAKING</b> Alzaabi completes move to Communications Lab</span>
-        <span>⚽ Lucid Dreaming premieres to a full house</span>
-        <span>⚽ Fans report being lost in the desert, again</span>
-        <span>⚽ Comic characters escape the library: "out of bounds", says referee</span>
-        <span>⚽ No Way Out: still no way out</span>
-        <span>⚽ Transfer window is OPEN</span>
-        <span><b>BREAKING</b> Alzaabi completes move to Communications Lab</span>
-        <span>⚽ Lucid Dreaming premieres to a full house</span>
-        <span>⚽ Fans report being lost in the desert, again</span>
-        <span>⚽ Comic characters escape the library: "out of bounds", says referee</span>
-        <span>⚽ No Way Out: still no way out</span>
-        <span>⚽ Transfer window is OPEN</span>
+        <span><i>LATEST</i> Alzaabi signs for Communications Lab</span><span>///</span>
+        <span>Lucid Dreaming premieres to a full house</span><span>///</span>
+        <span>Fans lost in the desert, again</span><span>///</span>
+        <span>Comic characters escape the library</span><span>///</span>
+        <span>No Way Out: still no way out</span><span>///</span>
+        <span>Transfer window open</span><span>///</span>
+        <span><i>LATEST</i> Alzaabi signs for Communications Lab</span><span>///</span>
+        <span>Lucid Dreaming premieres to a full house</span><span>///</span>
+        <span>Fans lost in the desert, again</span><span>///</span>
+        <span>Comic characters escape the library</span><span>///</span>
+        <span>No Way Out: still no way out</span><span>///</span>
+        <span>Transfer window open</span><span>///</span>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- ============ 3. HERO: the stadium under the lights ============ -->
-    <section id="home" class="hero">
-      <div class="beam left"></div>
-      <div class="beam right"></div>
-      <div class="crowd"></div>
+    <!-- ============ 3. COVER: the front of the matchday programme ============ -->
+    <section id="home" class="cover">
+      <div class="cover-top label">
+        <span>Official matchday programme</span>
+        <span>No. 15</span>
+        <span>Fall 2026</span>
+        <span>Price: free</span>
+      </div>
 
-      <div class="hero-inner">
-        <img id="hero-crest" src="assets/logos/crest.svg" alt="Alzaabi FC crest">
-        <h1>ABDULLA<span>ALZAABI</span></h1>
-        <p class="tagline">Computer Science at NYU Abu Dhabi. I watch a lot of <b>football</b> and a lot of <b>films</b>. This semester I started <b>making things</b> instead. This is my season.</p>
-        <div class="hero-actions">
-          <a href="#pitch" class="pill big">Meet the squad ↓</a>
-          <a href="#penalties" class="pill big ghost">Take a penalty</a>
+      <div class="cover-main">
+        <img src="assets/logos/crest.svg" alt="Alzaabi FC crest">
+        <h1>Alzaabi FC <span class="vs">vs</span> Comm Lab</h1>
+        <p class="cover-sub label">Season review · NYU Abu Dhabi · IM-UH 1011</p>
+      </div>
+
+      <!-- like the manager's letter at the front of a real programme -->
+      <div class="cover-letter">
+        <p class="label">A word from the captain</p>
+        <p>I'm Abdulla, a first-year Computer Science student at NYU Abu Dhabi. I watch a lot of football and a lot of films. This semester was the first time I made things instead of just watching them: a website, a comic, a sound piece and a film.</p>
+        <p>So I made my portfolio the way I know best: as a match. The four projects are my front four. Have a look around.</p>
+        <p class="sign">Abdulla</p>
+        <div class="cover-actions">
+          <a href="#pitch" class="pill">Meet the squad</a>
+          <a href="#penalties" class="pill plain">Take a penalty</a>
         </div>
       </div>
 
       <!-- click the ball to do keepy-uppies -->
-      <div id="hero-ball" class="hero-ball" title="Keepy-uppy!">⚽<span id="keepy" class="count" hidden></span></div>
+      <img id="juggle-ball" class="juggle" src="assets/ball.svg" alt="A ball. Click it to do keepy-uppies">
+      <p class="juggle-note note">click the ball<span id="juggle-count" class="juggle-count"></span></p>
     </section>
 
     <!-- ============ 4. THE PITCH ============ -->
     <section id="pitch" class="section pitch-section">
-      <div class="section-head reveal">
-        <p class="eyebrow">The squad</p>
-        <h2>Pick a player.</h2>
+      <div class="section-head">
+        <p class="label">Team sheet</p>
+        <h2>Pick a player</h2>
         <p>The front four are my four projects. Behind them are the assignments that taught me how to make them. Open all four projects to win the match.</p>
       </div>
 
       <div class="pitch-wrap">
         <div class="pitch" id="pitch-field">
-          <!-- pitch markings -->
+          <!-- chalk lines -->
           <div class="line halfway"></div>
           <div class="line centre-circle"></div>
-          <div class="line centre-spot"></div>
           <div class="line box box-left"></div>
           <div class="line box box-right"></div>
           <div class="line goal goal-left"></div>
           <div class="line goal goal-right"></div>
 
+          <!-- coach's notes on the board -->
+          <p class="board-note note note-stars"><img src="assets/arrow.svg" alt="">the four projects</p>
+          <p class="board-note note note-keeper">that's me</p>
+
           <!-- the ball travels to whichever player you pick -->
-          <div class="ball" id="ball">⚽</div>
+          <img class="ball" id="ball" src="assets/ball.svg" alt="">
 
           <!-- players are added here by pitch.js -->
         </div>
-        <p class="formation">Formation: 1-3-3-4. Very attacking. All four projects up front.</p>
+        <p class="formation label">Formation 1-3-3-4 · all four projects up front</p>
       </div>
     </section>
 
-    <!-- ============ 5. MATCH REPORTS (built by reports.js) ============ -->
+    <!-- ============ 5. MATCH REPORTS (written by reports.js) ============ -->
     <section id="reports" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">Four matches</p>
+      <div class="section-head">
+        <p class="label">The back pages</p>
         <h2>Match reports</h2>
-        <p>Every project, from kick-off to full time.</p>
+        <p>All four projects, written up properly.</p>
       </div>
       <div id="reports-list" class="reports"></div>
     </section>
 
-    <!-- ============ 6. SEASON IN NUMBERS ============ -->
+    <!-- ============ 6. SEASON STATS ============ -->
     <section id="season" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">Fall 2026</p>
-        <h2>The season in numbers</h2>
+      <div class="section-head">
+        <p class="label">Fall 2026</p>
+        <h2>Season stats</h2>
       </div>
-      <div class="stats reveal">
-        <div class="stat"><b data-count="4">0</b>projects</div>
-        <div class="stat"><b data-count="15">0</b>weeks</div>
-        <div class="stat"><b data-count="15">0</b>assignments</div>
-        <div class="stat"><b data-count="5">0</b>project teammates</div>
-        <div class="stat"><b data-count="1">0</b>portfolio (this one)</div>
+      <div class="stats">
+        <div class="stat"><b>4</b>projects</div>
+        <div class="stat"><b>15</b>weeks</div>
+        <div class="stat"><b>15</b>assignments</div>
+        <div class="stat"><b>5</b>teammates</div>
+        <div class="stat"><b>1</b>portfolio</div>
       </div>
     </section>
 
     <!-- ============ 7. PENALTY SHOOTOUT (shootout.js) ============ -->
     <section id="penalties" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">Your turn</p>
+      <div class="section-head">
+        <p class="label">Your turn</p>
         <h2>Penalty shootout</h2>
-        <p>Five penalties. Click where you want to shoot. Every goal unlocks a skill I picked up this season. Tip: the keeper can't reach the top corners.</p>
+        <p>Five penalties. Click inside the goal where you want to shoot. Every goal unlocks one thing I learned this semester. The keeper can't reach the top corners.</p>
       </div>
 
-      <div class="shootout reveal">
+      <div class="shootout">
         <div class="shoot-score"><span></span><span></span><span></span><span></span><span></span></div>
 
         <div id="goalmouth" class="goalmouth" role="button" aria-label="Click inside the goal to shoot">
           <div id="gk" class="gk idle"><div class="head"></div><div class="body"></div></div>
-          <div id="shot-ball" class="shot-ball">⚽</div>
+          <img id="shot-ball" class="shot-ball" src="assets/ball.svg" alt="">
         </div>
 
         <p id="shoot-result" class="shoot-result" aria-live="polite"></p>
-        <p class="shoot-help">Click inside the goal to shoot.</p>
-        <button id="shoot-again" class="pill" hidden>Go again ↺</button>
+        <button id="shoot-again" class="pill" hidden>Go again</button>
 
         <div class="badges">
-          <div class="badge"><span class="icon">🧱</span><b>HTML</b>Building pages from scratch</div>
-          <div class="badge"><span class="icon">🎨</span><b>CSS</b>Colour, layout, flexbox, animation</div>
-          <div class="badge"><span class="icon">⚡</span><b>JavaScript</b>Clicks, events, interaction</div>
-          <div class="badge"><span class="icon">🎧</span><b>Sound</b>Recording, Audacity, Tone.js</div>
-          <div class="badge"><span class="icon">🎬</span><b>Video</b>Camera, storyboards, editing</div>
+          <div class="badge"><span class="num">Skill 01</span><b>HTML</b>Building pages from scratch</div>
+          <div class="badge"><span class="num">Skill 02</span><b>CSS</b>Layout, flexbox, animation</div>
+          <div class="badge"><span class="num">Skill 03</span><b>JavaScript</b>Clicks, events, interaction</div>
+          <div class="badge"><span class="num">Skill 04</span><b>Sound</b>Recording, Audacity, Tone.js</div>
+          <div class="badge"><span class="num">Skill 05</span><b>Video</b>Camera, storyboards, editing</div>
         </div>
       </div>
     </section>
 
     <!-- ============ 8. DRESSING ROOM (about me) ============ -->
     <section id="dressing-room" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">Behind the scenes</p>
+      <div class="section-head">
+        <p class="label">Behind the scenes</p>
         <h2>Dressing room</h2>
-        <p>The player behind the team.</p>
       </div>
 
-      <div class="room reveal">
+      <div class="room">
         <div class="locker">
           <!-- click the shirt to flip it -->
           <button class="shirt" id="shirt" aria-label="Flip the shirt">
             <span class="shirt-inner">
               <span class="shirt-front">
                 <img src="assets/logos/crest.svg" alt="">
-                <span class="shirt-sponsor">COMM LAB</span>
+                <span class="shirt-sponsor">Comm Lab</span>
               </span>
               <span class="shirt-back">
-                <span class="shirt-name">ALZAABI</span>
+                <span class="shirt-name">Alzaabi</span>
                 <span class="shirt-number">1</span>
               </span>
             </span>
           </button>
-          <p class="hint">tap the shirt</p>
+          <span class="note">tap the shirt</span>
         </div>
 
-        <div class="bio card">
+        <div class="bio">
           <h3>Hi, I'm Abdulla.</h3>
-          <p class="lead">I'm a first-year Computer Science student at NYU Abu Dhabi. I watch a lot of football and a lot of films, and this semester I learned I can make things too, not just watch them.</p>
+          <p>First-year Computer Science at NYU Abu Dhabi. Football, films and tech are the three things I can talk about for hours. Communications Lab was my first time building for the web, recording sound and shooting video, and every project on the pitch tells its story in a different medium.</p>
 
-          <div class="profile">
-            <div><small>Position</small><b>Computer Science, year 1</b></div>
-            <div><small>Based in</small><b>Abu Dhabi, UAE</b></div>
-            <div><small>Plays for</small><b>Football · Film · Tech</b></div>
-            <div><small>Watching</small><b>The 2026 World Cup</b></div>
-          </div>
+          <dl class="profile">
+            <dt>Position</dt><dd>Computer Science, year 1</dd>
+            <dt>Club</dt><dd>NYU Abu Dhabi</dd>
+            <dt>Based in</dt><dd>Abu Dhabi, UAE</dd>
+            <dt>Into</dt><dd>Football, film, tech</dd>
+            <dt>Watching</dt><dd>The 2026 World Cup</dd>
+          </dl>
 
-          <p>Communications Lab was my first time building for the web, recording sound and shooting video. Every project on the pitch tells a story in a different medium: a film premiere, a comic, a sound journey and an interactive film. This site tells mine.</p>
-
-          <h4>My season, week by week</h4>
+          <p class="label">My season</p>
           <ol class="season">
-            <li><b>Weeks 1–4</b> Wireframes, HTML, CSS, my first JavaScript</li>
-            <li><b>Weeks 4–7</b> Comics, Photoshop, flexbox, CSS animation</li>
-            <li><b>Weeks 7–9</b> Field recording, Audacity, web audio, Tone.js</li>
-            <li><b>Weeks 9–12</b> Cameras, storyboards, editing, web video</li>
-            <li><b>Weeks 13–15</b> Responsive design and this portfolio</li>
+            <li><b>Weeks 1–4</b>Wireframes, HTML, CSS, my first JavaScript</li>
+            <li><b>Weeks 4–7</b>Comics, Photoshop, flexbox, CSS animation</li>
+            <li><b>Weeks 7–9</b>Field recording, Audacity, web audio, Tone.js</li>
+            <li><b>Weeks 9–12</b>Cameras, storyboards, editing, p5.js, web video</li>
+            <li><b>Weeks 13–15</b>Responsive design and this portfolio</li>
           </ol>
         </div>
       </div>
@@ -254,15 +259,16 @@
 
     <!-- ============ 9. TRANSFER WINDOW (contact) ============ -->
     <section id="transfer" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">Contact</p>
+      <div class="section-head">
+        <p class="label">Contact</p>
         <h2>Transfer window</h2>
-        <p>Want me on your team? Send an offer.</p>
+        <p>Want me on your team? Fill in the form.</p>
       </div>
 
-      <form id="offer-form" class="card offer reveal">
+      <form id="offer-form" class="offer">
+        <div class="offer-title"><h3>Transfer request</h3><span class="label">Form TR-1</span></div>
         <label>Your name / club
-          <input id="offer-name" type="text" required placeholder="e.g. Al Ain FC">
+          <input id="offer-name" type="text" required placeholder="Al Ain FC">
         </label>
         <label>Type of deal
           <select id="offer-type">
@@ -272,15 +278,15 @@
           </select>
         </label>
         <label>Your offer
-          <textarea id="offer-msg" rows="4" required placeholder="Let's make something together..."></textarea>
+          <textarea id="offer-msg" rows="3" required placeholder="Let's make something..."></textarea>
         </label>
-        <button type="submit" class="pill">Send offer ✉️</button>
+        <button type="submit" class="pill">Send offer</button>
         <p class="small">This opens your email app with the offer already written.</p>
       </form>
 
       <div class="links">
-        <a class="pill ghost" href="mailto:aaa10489@nyu.edu">aaa10489@nyu.edu</a>
-        <a class="pill ghost" href="https://github.com/aaa10489" target="_blank" rel="noopener">GitHub</a>
+        <a class="pill plain" href="mailto:aaa10489@nyu.edu">aaa10489@nyu.edu</a>
+        <a class="pill plain" href="https://github.com/aaa10489" target="_blank" rel="noopener">GitHub</a>
       </div>
     </section>
   </main>
@@ -292,12 +298,11 @@
     <details class="credits">
       <summary>Credits</summary>
       <ul>
-        <li>Sound effects: generated live in the browser with <a href="https://tonejs.github.io/" target="_blank" rel="noopener">Tone.js</a> (no recorded audio files).</li>
-        <li>Fonts: Fredoka and Nunito from <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a>.</li>
-        <li>Project assets: screenshots of my own Communications Lab projects.</li>
-        <li>Crests and the stadium intro: drawn in code for this site (SVG and canvas).</li>
+        <li>Intro animation drawn with <a href="https://p5js.org/" target="_blank" rel="noopener">p5.js</a>.</li>
+        <li>Sound effects made in the browser with <a href="https://tonejs.github.io/" target="_blank" rel="noopener">Tone.js</a> (no recorded audio files).</li>
+        <li>Fonts: Anton, Space Mono and Caveat from <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a>; Times New Roman.</li>
+        <li>Crests, ball and arrow drawn in SVG for this site. Project pictures are screenshots of my own projects.</li>
         <li>Group projects made with Sabrina &amp; Sarah (comic), Aljazei &amp; Moza (sound), Meira &amp; Moza (video).</li>
-        <li>Emoji are the visitor's system emoji.</li>
       </ul>
     </details>
   </footer>
@@ -305,27 +310,30 @@
   <!-- ============ PLAYER CARD (filled in by pitch.js) ============ -->
   <div id="card-backdrop" class="backdrop" hidden></div>
   <article id="player-card" class="player-card" hidden aria-modal="true" role="dialog" aria-labelledby="card-title">
-    <button id="card-close" class="round-btn close" aria-label="Close">✕</button>
-    <div class="card-top">
-      <span id="card-number" class="card-number">9</span>
+    <div class="card-band">
+      <span id="card-number" class="card-number"></span>
       <div>
-        <p id="card-position" class="eyebrow"></p>
+        <p id="card-position" class="label"></p>
         <h3 id="card-title"></h3>
       </div>
     </div>
-    <img id="card-img" class="card-img" src="" alt="" hidden>
-    <p id="card-text"></p>
-    <ul id="card-stats" class="card-stats"></ul>
-    <div class="card-actions">
-      <a id="card-link" class="pill" href="#" target="_blank" rel="noopener" hidden></a>
-      <a id="card-report" class="pill ghost" href="#" hidden>Match report ↓</a>
+    <button id="card-close" class="close">Close</button>
+    <div class="card-body">
+      <img id="card-img" class="card-img" src="" alt="" hidden>
+      <p id="card-text"></p>
+      <ul id="card-stats" class="card-stats"></ul>
+      <div class="card-actions">
+        <a id="card-link" class="pill" href="#" target="_blank" rel="noopener" hidden></a>
+        <a id="card-report" class="pill plain" href="#" hidden>Read the match report</a>
+      </div>
     </div>
   </article>
 
   <!-- goal / full-time messages -->
   <div id="toast" class="toast" hidden></div>
 
-  <!-- Tone.js (taught in Week 8b), then the site's scripts in order -->
+  <!-- p5.js (Week 10b) for the intro, Tone.js (Week 8b) for sounds, then my scripts in order -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
   <script src="https://unpkg.com/tone@14.7.77/build/Tone.js"></script>
   <script src="js/sounds.js"></script>
   <script src="js/effects.js"></script>
