@@ -198,22 +198,31 @@ img { max-width: 100%; }
   cursor: pointer;
 }
 
-/* ---------- ticker (like the one on Vy Bui's portfolio) ---------- */
+/* ---------- breaking-news ticker: yellow strip, red BREAKING tags ---------- */
 .ticker {
   overflow: hidden;
   white-space: nowrap;
-  background: var(--ink);
-  color: var(--paper);
-  font-family: var(--mono);
-  font-size: 0.78rem;
+  background: var(--yellow);
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-family: "Fredoka", var(--mono);
+  font-weight: 600;
+  font-size: 0.95rem;
 }
 .ticker-track {
   display: inline-block;
-  padding: 0.4em 0;
-  animation: ticker 45s linear infinite;
+  padding: 0.35em 0;
+  animation: ticker 40s linear infinite;
 }
-.ticker-track span { margin: 0 0.8rem; }
-.ticker-track i { font-style: normal; color: var(--yellow); }
+.ticker-track span { margin: 0 0.6rem; vertical-align: middle; }
+.ticker-track b {
+  background: var(--red);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.05em 0.6em;
+  margin-right: 0.3em;
+}
+.ticker-track img { width: 16px; vertical-align: middle; }   /* little ball between the headlines */
 
 /* ---------- sections ---------- */
 .section {
