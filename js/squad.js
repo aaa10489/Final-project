@@ -66,6 +66,7 @@ const squad = [
     link: "https://aaa10489.github.io/Project1-LucidDreaming-AbdullaAlzaabi/", linkText: "Watch the premiere →",
     report: {
       tag: "Match 1 · Website",
+      caption: "The landing page: night sky, blue title, one button.",
       score: "Full time: 1 film · 1 premiere · 0 sleep",
       quote: "Two girls walk in. But something doesn't feel right.",
       facts: [
@@ -86,6 +87,7 @@ const squad = [
     link: "https://xm2494.github.io/Project-2/", linkText: "Read the comic →",
     report: {
       tag: "Match 2 · Comic",
+      caption: "The library shelf, right before the book falls.",
       score: "Full time: 6 panels · 1 falling book · 1 new world",
       quote: "Our whole world was only in there...",
       facts: [
@@ -99,13 +101,14 @@ const squad = [
   },
   {
     number: 10, name: "Lost in the Desert", position: "Forward · Project 3 · Sound",
-    x: 85, y: 63, star: true, slug: "desert",
+    x: 78, y: 63, star: true, slug: "desert",
     crest: "assets/logos/desert.svg", shot: "assets/projects/desert.jpg",
     text: "A sound journey through the desert at night. We recorded our own sounds, then edited, layered and mixed them into a 2–3 minute story that lives on its own web page. Press start and listen.",
     stats: ["With Aljazei & Moza", "Field recordings", "Web audio", "Nov 2026"],
     link: "https://aaa10489.github.io/Project-3/", linkText: "Listen →",
     report: {
       tag: "Match 3 · Sound",
+      caption: "The start screen. Everything after this is sound.",
       score: "Full time: 2–3 minutes · 1 night · 0 maps",
       quote: "Lost in the Desert. Press start.",
       facts: [
@@ -126,6 +129,7 @@ const squad = [
     link: "https://msa9029-max.github.io/NoWayOut/", linkText: "Start the film →",
     report: {
       tag: "Match 4 · Video",
+      caption: "The title screen, just before you make your first choice.",
       score: "Full time: 1 film · your choices · still no way out",
       quote: "Your choices can change Abdulla's story.",
       facts: [
