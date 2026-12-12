@@ -1,0 +1,122 @@
+/* =========================================================
+   reports.css · a big "match report" for each project
+   ========================================================= */
+
+.reports { display: grid; gap: 3.5rem; }
+
+.report {
+  --accent: var(--grass);
+  --accent-dark: var(--grass-dark);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 2.4rem;
+  align-items: center;
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 44px;
+  padding: 2.4rem;
+  box-shadow: 0 14px 0 var(--accent-dark);
+}
+/* every other report flips sides */
+.report:nth-child(even) { grid-template-columns: 1fr 1.05fr; }
+.report:nth-child(even) .report-media { order: 2; }
+
+/* each project has its own colours */
+.report.lucid { --accent: #0b8ee0; --accent-dark: #0b1a3a; }
+.report.comic { --accent: #e86bc0; --accent-dark: #3b1259; }
+.report.desert { --accent: #e8a54b; --accent-dark: #3d2410; }
+.report.nowayout { --accent: #ff6b6b; --accent-dark: #0d1417; }
+
+.report-media { position: relative; }
+.report-media .shot {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  border-radius: 30px;
+  border: 4px solid var(--ink);
+  transition: transform 0.4s;
+}
+.report:hover .shot { transform: rotate(-1.5deg) scale(1.02); }
+.report-media .crest {
+  position: absolute;
+  width: clamp(90px, 12vw, 130px);
+  bottom: -34px;
+  right: -20px;
+  filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.25));
+  transition: transform 0.4s;
+}
+.report:hover .crest { transform: rotate(10deg) scale(1.1); }
+.report:nth-child(even) .crest { right: auto; left: -20px; }
+
+.report-tag {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.15em 0.9em;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.report h3 {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  line-height: 1;
+  margin: 0.35em 0 0.2em;
+}
+.report .score {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  color: var(--accent-dark);
+  margin: 0 0 0.8em;
+}
+.report .quote {
+  border-left: 6px solid var(--accent);
+  border-radius: 4px;
+  padding-left: 0.9rem;
+  font-style: italic;
+  margin: 1rem 0;
+}
+
+/* stat table: label / value pairs */
+.report dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1rem;
+  margin: 1rem 0 1.4rem;
+}
+.report dt { font-weight: 700; opacity: 0.65; }
+.report dd { margin: 0; font-weight: 700; }
+
+/* ---------- season in numbers ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1.2rem;
+}
+.stat {
+  text-align: center;
+  background: var(--grass-dark);
+  color: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 34px;
+  padding: 1.6rem 1rem;
+  box-shadow: var(--shadow);
+}
+.stat:nth-child(2) { background: #0b8ee0; }
+.stat:nth-child(3) { background: #b14be0; }
+.stat:nth-child(4) { background: #e8a54b; }
+.stat:nth-child(5) { background: var(--coral); }
+.stat b {
+  display: block;
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  line-height: 1;
+}
+
+@media screen and (max-width: 860px) {
+  .report,
+  .report:nth-child(even) { grid-template-columns: 1fr; padding: 1.6rem; gap: 2.4rem; border-radius: 34px; }
+  .report:nth-child(even) .report-media { order: 0; }
+}
