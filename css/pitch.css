@@ -1,0 +1,233 @@
+/* =========================================================
+   pitch.css · the Starting XI pitch and the player cards
+   ========================================================= */
+
+.pitch-section { max-width: 1320px; }
+.pitch-wrap { text-align: center; }
+
+.pitch {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-width: calc(78vh * 1.6);   /* keep the whole pitch on screen */
+  margin: 0 auto;
+  border: 6px solid #fff;
+  border-radius: 48px;           /* curved pitch corners */
+  outline: 5px solid var(--ink);
+  background:
+    radial-gradient(ellipse at center, rgba(255, 255, 255, 0.12), transparent 70%),
+    repeating-linear-gradient(90deg, var(--grass) 0 9.09%, #40c057 9.09% 18.18%);
+  box-shadow: 0 16px 0 rgba(27, 58, 38, 0.22);
+  overflow: hidden;
+}
+
+/* white pitch markings */
+.line { position: absolute; border: 3px solid rgba(255, 255, 255, 0.85); }
+.halfway { left: 50%; top: 0; bottom: 0; border-width: 0 0 0 3px; }
+.centre-circle {
+  left: 50%; top: 50%;
+  width: 18%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.centre-spot {
+  left: 50%; top: 50%;
+  width: 10px; height: 10px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fff;
+}
+.box { top: 22%; height: 56%; width: 15%; }
+.box-left { left: -3px; border-radius: 0 34px 34px 0; }
+.box-right { right: -3px; border-radius: 34px 0 0 34px; }
+.goal { top: 40%; height: 20%; width: 5%; }
+.goal-left { left: -3px; border-radius: 0 16px 16px 0; }
+.goal-right { right: -3px; border-radius: 16px 0 0 16px; background: rgba(255, 255, 255, 0.12); }
+
+/* the ball */
+.ball {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: clamp(1.3rem, 2.6vw, 2.2rem);
+  transform: translate(-50%, -50%);
+  transition: left 0.55s cubic-bezier(0.3, 1.4, 0.6, 1), top 0.55s cubic-bezier(0.3, 1.4, 0.6, 1);
+  z-index: 3;
+  pointer-events: none;
+  animation: spin 3s linear infinite;
+}
+
+/* players (buttons made in pitch.js) */
+.player {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 2;
+  transition: left 0.4s, top 0.4s;
+}
+.player .face {
+  position: relative;
+  width: clamp(42px, 5.4vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  background: var(--cream) center / cover no-repeat;
+  display: grid;
+  place-items: center;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.7vw, 1.35rem);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s;
+}
+.player.star .face {
+  width: clamp(60px, 8.5vw, 104px);
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.3));
+}
+.player.keeper .face { background: var(--coral); color: #fff; }
+.player .name {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: clamp(0.65rem, 1.1vw, 0.85rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.player.star .name { background: var(--yellow); }
+.player:hover .face,
+.player:focus-visible .face { transform: scale(1.15) rotate(-6deg); }
+.player.scored .face::after {
+  content: "⚽";
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  font-size: 1.1rem;
+}
+.player.star:not(.scored) .face { animation: breathe 1.8s ease-in-out infinite; }
+
+.formation { font-size: 0.95rem; opacity: 0.75; margin-top: 1.6rem; }
+
+/* ---------- player card ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(12, 31, 20, 0.6);
+  animation: fade 0.3s;
+}
+.player-card {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  top: 50%;
+  width: min(520px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 34px;
+  padding: 1.7rem;
+  box-shadow: 0 14px 0 rgba(0, 0, 0, 0.3);
+  animation: card-in 0.45s cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+.player-card .close { position: absolute; top: 14px; right: 14px; }
+.card-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; padding-right: 50px; }
+.card-top h3 { margin: 0; font-size: 1.8rem; line-height: 1.1; }
+.card-number {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--grass);
+  color: #fff;
+  border: 4px solid var(--ink);
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.card-number img { width: 100%; }
+.card-number.crest { background: none; border: none; width: 70px; height: 80px; border-radius: 0; }
+.card-img {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 22px;
+  border: 3px solid var(--ink);
+}
+.card-stats {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.card-stats li {
+  background: var(--mint);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.card-stats li:nth-child(2) { background: #d0ebff; }
+.card-stats li:nth-child(3) { background: #fff3bf; }
+.card-stats li:nth-child(4) { background: #ffe3e3; }
+.card-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes breathe { 50% { transform: scale(1.07); } }
+@keyframes card-in {
+  from { transform: translate(-50%, -40%) scale(0.8); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+@keyframes sheet-in { from { transform: translateY(100%); } }
+
+/* phones: the pitch stands up and the card becomes a bottom sheet */
+@media screen and (max-width: 640px) {
+  .pitch {
+    aspect-ratio: 10 / 15;
+    max-width: none;
+    border-radius: 36px;
+    background: repeating-linear-gradient(0deg, var(--grass) 0 9.09%, #40c057 9.09% 18.18%);
+  }
+  .halfway { left: 0; right: 0; top: 50%; bottom: auto; border-width: 3px 0 0 0; }
+  .centre-circle { width: 28%; }
+  .box { width: 56%; height: 14%; left: 22%; right: auto; top: auto; }
+  .box-left { bottom: -3px; border-radius: 30px 30px 0 0; }
+  .box-right { top: -3px; border-radius: 0 0 30px 30px; }
+  .goal { width: 20%; height: 5%; left: 40%; right: auto; top: auto; }
+  .goal-left { bottom: -3px; border-radius: 16px 16px 0 0; }
+  .goal-right { top: -3px; border-radius: 0 0 16px 16px; }
+  .player .face { width: 40px; }
+  .player.star .face { width: 58px; }
+  .player .name { font-size: 0.6rem; padding: 1px 6px; }
+
+  .player-card {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    max-height: 86vh;
+    transform: none;
+    border-radius: 34px 34px 0 0;
+    border-bottom: none;
+    animation: sheet-in 0.4s ease-out;
+  }
+}
