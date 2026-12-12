@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60">
+  <!-- a wobbly pen arrow, like a coach's note on a tactics board -->
+  <path d="M6 44 C 30 52, 58 50, 78 34 S 104 14, 110 10" fill="none" stroke="#c23b22" stroke-width="4" stroke-linecap="round"/>
+  <path d="M96 8 L111 9 L106 23" fill="none" stroke="#c23b22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
