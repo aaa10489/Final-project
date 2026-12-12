@@ -19,26 +19,10 @@ The whole site is a football match, designed like an old printed matchday progra
 
 ## Files
 ```
-index.html          the page
-css/base.css        colours, buttons, header, ticker, footer
-css/intro.css       stadium intro
-css/hero.css        programme cover
-css/pitch.css       pitch + player cards
-css/reports.css     match reports + stats
-css/shootout.css    penalty shootout
-css/club.css        dressing room + transfer window
-js/sounds.js        every sound (Tone.js)
-js/effects.js       ticker tape + goal messages
-js/squad.js         all the content for the 11 players
-js/intro.js         the intro animation (p5.js)
-js/pitch.js         the pitch, cards and goals
-js/reports.js       writes the match reports
-js/shootout.js      the penalty game
-js/main.js          kick-off, tabs, clock, keepy-uppies, form
-assets/ball.svg     the drawn ball
-assets/arrow.svg    the pen arrow for notes
-assets/logos/       club crest + one crest per project (SVG)
-assets/projects/    screenshots of my four projects
+index.html    the page
+style.css     all the styles (base, intro, cover, pitch, reports, shootout, dressing room, motion)
+script.js     all the JavaScript (sounds, squad, intro, pitch, reports, shootout, page controls, motion)
+assets/       the ball, arrow, crests and screenshots of my four projects
 ```
 
 ## Credits
