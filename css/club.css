@@ -4,12 +4,15 @@
 
 .room {
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 300px 1fr;
   gap: 2.6rem;
   align-items: start;
 }
 
-/* the shirt: tap to flip it round */
+/* ---------- the shirt: tap to flip it round ----------
+   Both sides sit on top of each other. The back side starts
+   turned 180deg, and backface-visibility hides whichever
+   side faces away, so rotating the whole shirt flips it. */
 .shirt {
   width: 100%;
   aspect-ratio: 1;
@@ -24,7 +27,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.6, 1);
+  transition: transform 0.7s ease-in-out;
   transform-style: preserve-3d;
 }
 .shirt.flipped .shirt-inner { transform: rotateY(180deg); }
@@ -37,83 +40,81 @@
   align-items: center;
   justify-content: center;
   backface-visibility: hidden;
-  border: 4px solid var(--ink);
-  border-radius: 70px 70px 44px 44px;
-  background: repeating-linear-gradient(90deg, var(--grass) 0 30px, var(--grass-dark) 30px 60px);
-  color: #fff;
-  font-family: "Fredoka", sans-serif;
-  box-shadow: var(--shadow);
+  border: 2px solid var(--ink);
+  border-radius: 60px 60px 30px 30px;
+  background: repeating-linear-gradient(90deg, var(--grass) 0 30px, #2a8240 30px 60px);
+  color: var(--paper);
+  font-family: var(--headline);
+  text-transform: uppercase;
 }
-.shirt-back { transform: rotateY(180deg); background: var(--grass-dark); }
-.shirt-front img { width: 96px; }
-.shirt-sponsor { margin-top: 0.8rem; font-size: 1.7rem; font-weight: 700; letter-spacing: 0.05em; }
-.shirt-name { font-size: 2rem; font-weight: 700; letter-spacing: 0.12em; }
-.shirt-number { font-size: 8.5rem; font-weight: 700; line-height: 1; color: var(--yellow); }
-.hint { text-align: center; font-size: 0.85rem; opacity: 0.6; margin: 0.6rem 0 0; }
+.shirt-back { transform: rotateY(180deg); background: var(--grass); }
+.shirt-front img { width: 84px; }
+.shirt-sponsor { margin-top: 0.6rem; font-size: 1.8rem; }
+.shirt-name { font-size: 2.1rem; letter-spacing: 0.08em; }
+.shirt-number { font-size: 8rem; line-height: 1; color: var(--yellow); }
+.locker .note { display: block; text-align: center; margin-top: 0.4rem; }
 
-.bio h3 { margin-top: 0; font-size: 2rem; }
-.bio .lead { font-size: 1.15rem; }
+.bio h3 { font-size: 2.6rem; margin: 0 0 0.4rem; }
 
-/* "player profile" facts */
+/* player profile, written like the stats box in a programme */
 .profile {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 0.6rem;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 1.2rem;
   margin: 1.2rem 0;
-}
-.profile div {
-  background: var(--mint);
+  padding: 0.9rem 1.1rem;
   border: 2px solid var(--ink);
-  border-radius: 20px;
-  padding: 0.6rem 0.9rem;
+  border-radius: 18px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
 }
-.profile div:nth-child(2) { background: #d0ebff; }
-.profile div:nth-child(3) { background: #fff3bf; }
-.profile div:nth-child(4) { background: #ffe3e3; }
-.profile small { display: block; font-weight: 700; opacity: 0.6; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.1em; }
-.profile b { font-family: "Fredoka", sans-serif; font-size: 1.05rem; }
+.profile dt { text-transform: uppercase; }
+.profile dd { margin: 0; }
 
-/* season timeline */
-.season { list-style: none; padding: 0; margin: 0.8rem 0 0; position: relative; }
-.season::before {
-  content: "";
-  position: absolute;
-  left: 15px;
-  top: 8px;
-  bottom: 8px;
-  border-left: 4px dotted var(--grass);
-}
-.season li { position: relative; padding-left: 46px; margin-bottom: 0.75rem; }
-.season li::before {
-  content: "⚽";
-  position: absolute;
-  left: 2px;
-  top: -1px;
-  font-size: 1.1rem;
-}
-.season b { color: var(--grass-dark); margin-right: 0.4rem; }
+.season { padding-left: 1.4rem; }
+.season li { margin-bottom: 0.4rem; }
+.season li::marker { font-family: var(--mono); font-size: 0.8rem; }
+.season b { font-family: var(--mono); font-size: 0.8rem; font-weight: 400; margin-right: 0.4rem; }
 
-/* ---------- transfer window ---------- */
-.offer { max-width: 600px; margin: 0 auto; display: grid; gap: 1rem; }
-.offer label { display: grid; gap: 0.35rem; font-weight: 700; }
+/* ---------- transfer window: a paper "transfer request" form ---------- */
+.offer {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 1.6rem 1.8rem;
+  background: #fbf7ec;
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  display: grid;
+  gap: 1.1rem;
+}
+.offer-title { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--ink); padding-bottom: 0.5rem; }
+.offer-title h3 { font-size: 1.8rem; margin: 0; }
+.offer label { display: grid; gap: 0.2rem; font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; }
+/* inputs look like lines on a printed form */
 .offer input,
 .offer textarea,
 .offer select {
-  font: inherit;
-  border: 3px solid var(--ink);
-  border-radius: 20px;
-  padding: 0.7em 1em;
-  background: var(--cream);
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  color: var(--blue);
+  border: none;
+  border-bottom: 2px solid var(--ink);
+  background: transparent;
+  padding: 0.1em 0.2em;
   resize: vertical;
+}
+.offer textarea {
+  background: repeating-linear-gradient(transparent 0 35px, rgba(26, 26, 26, 0.25) 35px 36px);
+  line-height: 36px;
 }
 .offer input:focus,
 .offer textarea:focus,
-.offer select:focus { outline: 4px solid var(--grass-light); }
+.offer select:focus { outline: none; border-bottom-color: var(--red); }
 .offer .pill { justify-self: start; }
-.small { font-size: 0.85rem; opacity: 0.65; margin: 0; }
-.links { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-top: 2rem; }
+.small { font-size: 0.85rem; margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; margin-top: 1.8rem; }
 
 @media screen and (max-width: 900px) {
   .room { grid-template-columns: 1fr; }
-  .shirt { max-width: 270px; margin: 0 auto; display: block; }
+  .shirt { max-width: 260px; margin: 0 auto; display: block; }
 }
