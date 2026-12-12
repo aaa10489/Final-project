@@ -10,8 +10,8 @@ const squad = [
   {
     number: 1, name: "Abdulla", position: "Goalkeeper · Captain",
     x: 7, y: 50, keeper: true,
-    text: "That's me. First-year Computer Science at NYU Abu Dhabi. I keep the team together, so the rest of my story is in the dressing room.",
-    stats: ["CS · First year", "Football", "Film", "Tech"],
+    text: "That's me. Second-year Computer Science at NYU Abu Dhabi. I keep the team together, so the rest of my story is in the dressing room.",
+    stats: ["CS · Second year", "Football", "Film", "Tech"],
     goTo: "#dressing-room", linkText: "Into the dressing room →"
   },
 
