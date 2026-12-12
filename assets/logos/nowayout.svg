@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230">
+  <!-- No Way Out crest: a door with an arrow that loops back to it -->
+  <path d="M100 8 L186 34 Q190 120 100 222 Q10 120 14 34 Z" fill="#0d1417"/>
+  <path d="M100 20 L174 42 Q176 118 100 206 Q24 118 26 42 Z" fill="#1f2d33"/>
+  <rect x="72" y="56" width="56" height="96" rx="28" fill="#fff9ec" stroke="#0d1417" stroke-width="5"/>
+  <rect x="82" y="70" width="36" height="74" rx="18" fill="#1f2d33"/>
+  <circle cx="110" cy="112" r="4" fill="#ffd43b"/>
+  <!-- the loop: leave the door, come straight back -->
+  <path d="M128 120 C176 120 176 52 128 52 C112 52 104 58 100 64" fill="none" stroke="#ff6b6b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M92 52 L104 70 L112 52 Z" fill="#ff6b6b"/>
+  <rect x="34" y="164" width="132" height="28" rx="14" fill="#ff6b6b" stroke="#0d1417" stroke-width="4"/>
+  <text x="100" y="184" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#0d1417" letter-spacing="1">NO WAY OUT</text>
+</svg>
