@@ -1,16 +1,17 @@
 /* =========================================================
    main.js · everything that ties the page together:
    kick-off, sound button, scoreboard clock, tabs,
-   scroll reveals, the hero ball, the shirt and the form
+   keepy-uppies, the shirt and the transfer form
    ========================================================= */
 
 // ---------- kick-off: the first click turns sound on and starts the intro ----------
+// (browsers only allow sound after the visitor has clicked something)
 const kickoffScreen = document.querySelector("#kickoff");
 function kickOff(withSound) {
   setUpSounds();
   setSound(withSound);
   kickoffScreen.classList.add("gone");
-  startIntro();
+  startIntro();                 // in intro.js
 }
 document.querySelector("#kickoff-btn").addEventListener("click", () => kickOff(true));
 document.querySelector("#kickoff-quiet").addEventListener("click", () => kickOff(false));
@@ -18,8 +19,8 @@ document.querySelector("#kickoff-quiet").addEventListener("click", () => kickOff
 // ---------- sound on / off ----------
 const soundBtn = document.querySelector("#sound-btn");
 function setSound(on) {
-  soundOn = on;
-  soundBtn.textContent = on ? "🔊" : "🔇";
+  soundOn = on;                 // soundOn lives in sounds.js
+  soundBtn.textContent = on ? "Sound: on" : "Sound: off";
 }
 soundBtn.addEventListener("click", () => {
   setUpSounds();
@@ -27,55 +28,42 @@ soundBtn.addEventListener("click", () => {
   play("tick");
 });
 
-// ---------- the match minute is Abu Dhabi time squeezed into 90 minutes ----------
+// ---------- the match minute: Abu Dhabi time squeezed into 90 minutes ----------
 function updateMinute() {
   const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Dubai" }));
   const minute = (now.getHours() * 60 + now.getMinutes()) % 90 + 1;
   document.querySelector("#minute").textContent = minute + "'";
 }
 updateMinute();
-setInterval(updateMinute, 30000);
+setInterval(updateMinute, 30000);   // check again every 30 seconds
 
-// ---------- highlight the tab of the section on screen ----------
+// ---------- highlight the tab of the section you are looking at ----------
+// On every scroll, find the last section whose top has passed the middle of the screen.
 const tabs = document.querySelectorAll(".tab");
-const tabWatcher = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    tabs.forEach(t => t.classList.toggle("active", t.getAttribute("href") === "#" + entry.target.id));
+const sections = document.querySelectorAll("main > section[id]");
+function highlightTab() {
+  let current = "";
+  sections.forEach(section => {
+    if (section.getBoundingClientRect().top < window.innerHeight / 2) current = section.id;
   });
-}, { rootMargin: "-45% 0px -50% 0px" });
-document.querySelectorAll("main > section[id]").forEach(s => tabWatcher.observe(s));
-tabs.forEach(t => t.addEventListener("click", () => play("tick")));
+  tabs.forEach(tab => tab.classList.toggle("active", tab.getAttribute("href") === "#" + current));
+}
+window.addEventListener("scroll", highlightTab);
+highlightTab();
+tabs.forEach(tab => tab.addEventListener("click", () => play("tick")));
 
-// ---------- sections fade up as they scroll into view ----------
-const revealWatcher = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add("seen");
-    revealWatcher.unobserve(entry.target);
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach(el => revealWatcher.observe(el));
-
-// ---------- hero: keepy-uppy with the bouncing ball ----------
-const heroBall = document.querySelector("#hero-ball");
-const keepyCount = document.querySelector("#keepy");
+// ---------- cover: keepy-uppies with the bouncing ball ----------
+const juggleBall = document.querySelector("#juggle-ball");
+const juggleCount = document.querySelector("#juggle-count");
 let keepyUps = 0;
-heroBall.addEventListener("click", () => {
+juggleBall.addEventListener("click", () => {
   keepyUps++;
-  keepyCount.hidden = false;
-  keepyCount.textContent = keepyUps === 1 ? "1 keepy-uppy" : keepyUps + " keepy-uppies";
+  juggleCount.textContent = keepyUps + (keepyUps === 1 ? " keepy-uppy" : " keepy-uppies");
   play("kick");
-  if (keepyUps % 10 === 0) {
+  if (keepyUps % 10 === 0) {    // every 10th one gets a celebration
     confetti(30);
-    showToast(`${keepyUps} keepy-uppies! Freestyle king 👑`);
+    showToast(keepyUps + " keepy-uppies!");
   }
-});
-
-// the crest in the hero gives a little cheer
-document.querySelector("#hero-crest").addEventListener("click", () => {
-  play("goal");
-  confetti(20);
 });
 
 // ---------- dressing room: flip the shirt ----------
@@ -86,16 +74,18 @@ shirt.addEventListener("click", () => {
 });
 
 // ---------- transfer window: the form writes an email ----------
+// A "mailto:" link opens the visitor's email app with the subject and text filled in.
 document.querySelector("#offer-form").addEventListener("submit", e => {
-  e.preventDefault();
+  e.preventDefault();           // stop the page from reloading
   const name = document.querySelector("#offer-name").value.trim();
   const deal = document.querySelector("#offer-type").value;
   const msg = document.querySelector("#offer-msg").value.trim();
   play("whistle");
-  confetti(30);
-  showToast("Offer sent to the club! 📨");
-  const subject = encodeURIComponent(`Transfer offer (${deal}) from ${name}`);
+  showToast("Offer sent to the club");
+  const subject = encodeURIComponent("Transfer offer (" + deal + ") from " + name);
   const body = encodeURIComponent(msg);
-  setTimeout(() => (window.location.href = `mailto:aaa10489@nyu.edu?subject=${subject}&body=${body}`), 700);
+  setTimeout(() => {
+    window.location.href = "mailto:aaa10489@nyu.edu?subject=" + subject + "&body=" + body;
+  }, 700);
   e.target.reset();
 });
