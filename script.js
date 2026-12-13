@@ -1,5 +1,5 @@
 
-/*SOUNDS  */
+// SOUNDS //
 
 let soundOn = true;
 let sfx = null;   // the synths are built after the first click
