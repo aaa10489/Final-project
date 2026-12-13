@@ -1,19 +1,6 @@
-/* =========================================================
-   Abdulla's Starting XI · style.css
-   All the styles for the site, in the same order as the page:
-   1 base · 2 intro · 3 cover · 4 pitch · 5 match reports
-   6 penalty shootout · 7 dressing room + transfers · 8 motion
-   ========================================================= */
+/* Abdulla Alzaabi - Starting XI - Final Project */
 
-/* =========================================================
-   BASE · the shared look of the whole site
-   Idea: an old printed matchday programme.
-   - Anton for big headlines (like stadium / programme type)
-   - Times New Roman for reading text
-   - Space Mono for labels, stats and the scoreboard
-   - Caveat for the few handwritten coach notes
-   Flat colours, thin black lines, rounded corners.
-   ========================================================= */
+/* ===== BASE ===== */
 
 :root {
   --paper: #f4efe2;
@@ -22,7 +9,7 @@
   --grass: #2f8f46;
   --grass-dark: #1f6b33;
   --yellow: #f2c230;
-  --red: #c23b22;      /* referee red, also the "pen" colour for notes */
+  --red: #c23b22;
   --blue: #2f5d9e;
 
   --headline: "Anton", Impact, sans-serif;
@@ -44,7 +31,7 @@ body {
   background: var(--paper);
   overflow-x: hidden;
 }
-body.locked { overflow: hidden; }   /* while the intro plays */
+body.locked { overflow: hidden; }
 
 h1, h2, h3 {
   font-family: var(--headline);
@@ -73,7 +60,7 @@ img { max-width: 100%; }
   line-height: 1;
 }
 
-/* ---------- buttons: rounded, flat, black outline ---------- */
+/* buttons: rounded, flat, black outline */
 .pill {
   display: inline-block;
   border: 2px solid var(--ink);
@@ -104,7 +91,7 @@ img { max-width: 100%; }
   cursor: pointer;
 }
 
-/* ---------- kick-off screen (first click turns sound on) ---------- */
+/* kick-off screen */
 .kickoff {
   position: fixed;
   inset: 0;
@@ -117,7 +104,7 @@ img { max-width: 100%; }
   transition: opacity 0.6s, visibility 0.6s;
 }
 .kickoff.gone { opacity: 0; visibility: hidden; }
-.ticket {                      /* looks like a paper match ticket */
+.ticket {
   position: relative;
   max-width: 440px;
   width: 100%;
@@ -127,7 +114,7 @@ img { max-width: 100%; }
   text-align: center;
 }
 .ticket::before,
-.ticket::after {               /* the two round notches of a ticket */
+.ticket::after {               /* ticket notches */
   content: "";
   position: absolute;
   top: 58%;
@@ -146,7 +133,7 @@ img { max-width: 100%; }
 }
 .ticket .text-btn { display: block; margin: 0.9rem auto 0; font-size: 0.95rem; }
 
-/* ---------- header: name, tabs, scoreboard ---------- */
+/* header: name, tabs, scoreboard */
 .site-head { position: sticky; top: 0; z-index: 20; }
 .topbar {
   display: flex;
@@ -205,7 +192,7 @@ img { max-width: 100%; }
   cursor: pointer;
 }
 
-/* ---------- breaking-news ticker: yellow strip, red BREAKING tags ---------- */
+/* breaking-news ticker: yellow strip, red BREAKING tags */
 .ticker {
   overflow: hidden;
   white-space: nowrap;
@@ -229,9 +216,9 @@ img { max-width: 100%; }
   padding: 0.05em 0.6em;
   margin-right: 0.3em;
 }
-.ticker-track img { width: 16px; vertical-align: middle; }   /* little ball between the headlines */
+.ticker-track img { width: 16px; vertical-align: middle; }
 
-/* ---------- sections ---------- */
+/* sections */
 .section {
   max-width: 1120px;
   margin: 0 auto;
@@ -243,7 +230,7 @@ img { max-width: 100%; }
 .section-head h2 { font-size: clamp(2.8rem, 7vw, 5rem); margin: 0.15em 0; }
 .section-head p { margin: 0.5em 0 0; }
 
-/* ---------- footer ---------- */
+/* footer */
 footer {
   padding: 2.5rem 1.5rem 3rem;
   text-align: center;
@@ -253,7 +240,7 @@ footer img { width: 46px; }
 .credits { max-width: 640px; margin: 1rem auto 0; text-align: left; font-size: 0.9rem; }
 .credits summary { cursor: pointer; text-align: center; font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; }
 
-/* ---------- goal message: shown like a referee holding up a card ---------- */
+/* goal message: shown like a referee holding up a card */
 .toast {
   position: fixed;
   z-index: 60;
@@ -272,7 +259,7 @@ footer img { width: 46px; }
   animation: card-up 0.4s ease-out;
 }
 
-/* ticker tape that falls when you score (made in script.js) */
+/* ticker tape */
 .tape {
   position: fixed;
   top: -20px;
@@ -284,7 +271,7 @@ footer img { width: 46px; }
   animation: fall linear forwards;
 }
 
-/* ---------- shared animations (@keyframes, Week 6b) ---------- */
+/* shared animations */
 @keyframes card-up {
   from { transform: translate(-50%, 120px) rotate(-3deg); }
   to { transform: translate(-50%, 0) rotate(-3deg); }
@@ -293,7 +280,7 @@ footer img { width: 46px; }
 @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
-/* ---------- responsive (Week 13a) ---------- */
+/* responsive */
 @media screen and (max-width: 900px) {
   .topbar { flex-wrap: wrap; }
   .tabs { order: 3; width: 100%; overflow-x: auto; }
@@ -313,11 +300,7 @@ footer img { width: 46px; }
 }
 
 
-/* =========================================================
-   INTRO · the stadium intro
-   The picture itself is drawn by p5.js (see the intro section of script.js);
-   these styles are only for the captions and buttons on top.
-   ========================================================= */
+/* ===== INTRO ===== */
 
 .intro {
   position: fixed;
@@ -377,11 +360,7 @@ footer img { width: 46px; }
 .intro-title .pill { border-color: var(--paper); }
 
 
-/* =========================================================
-   COVER · the cover of the "matchday programme"
-   Old football programmes have a big fixture title, the
-   date and price along the top, and the club crest.
-   ========================================================= */
+/* ===== COVER ===== */
 
 .cover {
   position: relative;
@@ -422,7 +401,7 @@ footer img { width: 46px; }
 }
 .cover-sub { margin: 0; }
 
-/* the "welcome" note, like the manager's letter inside a programme */
+/* captain's letter */
 .cover-letter {
   max-width: 620px;
   margin: 2.4rem auto 0;
@@ -464,16 +443,11 @@ footer img { width: 46px; }
 }
 @media screen and (max-width: 640px) {
   .cover { padding: 1rem 1rem 4.5rem; }
-  .cover-top span:nth-child(n+3) { display: none; }   /* keep the small print short */
+  .cover-top span:nth-child(n+3) { display: none; }
 }
 
 
-/* =========================================================
-   PITCH · the Starting XI on a tactics board
-   Players are round "magnets" like on a coach's whiteboard.
-   Clicking one opens a card styled like a sticker from a
-   football sticker album.
-   ========================================================= */
+/* ===== PITCH ===== */
 
 .pitch-section { max-width: 1260px; }
 
@@ -483,10 +457,10 @@ footer img { width: 46px; }
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  max-width: calc(76vh * 1.6);   /* keep the whole pitch on screen */
+  max-width: calc(76vh * 1.6);
   margin: 0 auto;
   border: 2px solid var(--ink);
-  border-radius: 40px;           /* curved corners */
+  border-radius: 40px;
   background: repeating-linear-gradient(90deg, var(--grass) 0 9.09%, #2a8240 9.09% 18.18%);
   overflow: hidden;
 }
@@ -507,7 +481,7 @@ footer img { width: 46px; }
 .goal-left { left: -3px; border-radius: 0 14px 14px 0; }
 .goal-right { right: -3px; border-radius: 14px 0 0 14px; }
 
-/* the ball (a drawn SVG, see assets/ball.svg) */
+/* the ball */
 .ball {
   position: absolute;
   left: 50%;
@@ -529,10 +503,10 @@ footer img { width: 46px; }
 }
 .board-note img { width: 70px; display: block; }
 .note-stars { right: 3%; bottom: 3%; text-align: right; }
-.note-stars img { margin-left: auto; transform: scaleX(-1); }   /* arrow points up-left at the projects */
+.note-stars img { margin-left: auto; transform: scaleX(-1); }
 .note-keeper { left: 3%; top: 66%; }
 
-/* players (buttons made in script.js) */
+/* players */
 .player {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -559,7 +533,7 @@ footer img { width: 46px; }
   font-size: clamp(1.1rem, 1.9vw, 1.6rem);
   transition: transform 0.2s;
 }
-.player.star .face {           /* the four projects show their crest */
+.player.star .face {
   width: clamp(58px, 8vw, 96px);
   border: none;
   border-radius: 0;
@@ -582,7 +556,7 @@ footer img { width: 46px; }
 
 .formation { text-align: center; margin-top: 1.4rem; }
 
-/* ---------- the player card (a sticker-album sticker) ---------- */
+/* the player card */
 .backdrop {
   position: fixed;
   inset: 0;
@@ -603,7 +577,7 @@ footer img { width: 46px; }
   border-radius: 26px;
   animation: sticker-in 0.3s ease-out;
 }
-.card-band {                   /* coloured strip across the top of the sticker */
+.card-band {
   display: flex;
   align-items: center;
   gap: 0.9rem;
@@ -664,7 +638,7 @@ footer img { width: 46px; }
 }
 @keyframes sheet-in { from { transform: translateY(100%); } }
 
-/* phones: the pitch stands up and the card slides up from the bottom */
+/* phones */
 @media screen and (max-width: 640px) {
   .pitch {
     aspect-ratio: 10 / 15;
@@ -699,16 +673,12 @@ footer img { width: 46px; }
 }
 
 
-/* =========================================================
-   MATCH REPORTS · each project written up like a newspaper
-   match report: headline, score line, photo with caption,
-   then the story in columns
-   ========================================================= */
+/* ===== MATCH REPORTS ===== */
 
 .reports { display: grid; gap: 4rem; }
 
 .report {
-  --team: var(--grass);           /* each project sets its own colour below */
+  --team: var(--grass);
   border-top: 6px solid var(--team);
   padding-top: 1rem;
 }
@@ -735,7 +705,7 @@ footer img { width: 46px; }
 
 .report-body {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;   /* CSS grid: two columns side by side */
+  grid-template-columns: 1.1fr 1fr;
   gap: 2rem;
   align-items: start;
 }
@@ -790,7 +760,7 @@ footer img { width: 46px; }
 .report dt { text-transform: uppercase; }
 .report dd { margin: 0; }
 
-/* ---------- season stats, like the table at the back of a programme ---------- */
+/* season stats, like the table at the back of a programme */
 .stats {
   display: flex;
   flex-wrap: wrap;
@@ -820,9 +790,7 @@ footer img { width: 46px; }
 }
 
 
-/* =========================================================
-   SHOOTOUT · the penalty shootout mini-game
-   ========================================================= */
+/* ===== SHOOTOUT ===== */
 
 .shootout { max-width: 860px; margin: 0 auto; text-align: center; }
 
@@ -944,9 +912,7 @@ footer img { width: 46px; }
 }
 
 
-/* =========================================================
-   DRESSING ROOM · dressing room (about me) + transfer window (contact)
-   ========================================================= */
+/* ===== DRESSING ROOM ===== */
 
 .room {
   display: grid;
@@ -955,10 +921,7 @@ footer img { width: 46px; }
   align-items: start;
 }
 
-/* ---------- the shirt: tap to flip it round ----------
-   Both sides sit on top of each other. The back side starts
-   turned 180deg, and backface-visibility hides whichever
-   side faces away, so rotating the whole shirt flips it. */
+/* the shirt flip */
 .shirt {
   width: 100%;
   aspect-ratio: 1;
@@ -1022,7 +985,7 @@ footer img { width: 46px; }
 .season li::marker { font-family: var(--mono); font-size: 0.8rem; }
 .season b { font-family: var(--mono); font-size: 0.8rem; font-weight: 400; margin-right: 0.4rem; }
 
-/* ---------- transfer window: a paper "transfer request" form ---------- */
+/* transfer window: a paper "transfer request" form */
 .offer {
   max-width: 620px;
   margin: 0 auto;
@@ -1066,25 +1029,21 @@ footer img { width: 46px; }
 }
 
 
-/* =========================================================
-   SCROLL MOTION · everything that moves while you scroll
-   the scroll motion section of script.js adds the class "in" when an element scrolls
-   into view; the transitions below do the actual movement.
-   ========================================================= */
+/* ===== SCROLL MOTION ===== */
 
-/* ---------- things that slide in as you scroll ---------- */
+/* things that slide in as you scroll */
 .reveal {
   opacity: 0;
   transform: translateY(60px) rotate(-1.5deg);
   transition: opacity 0.7s ease-out, transform 0.8s cubic-bezier(0.2, 1.3, 0.4, 1);
-  transition-delay: var(--delay, 0s);   /* set per element for a staggered effect */
+  transition-delay: var(--delay, 0s);
 }
 .reveal.from-left { transform: translateX(-120px) rotate(-4deg); }
 .reveal.from-right { transform: translateX(120px) rotate(4deg); }
 .reveal.drop { transform: translateY(-80px) scale(1.1); }
 .reveal.in { opacity: 1; transform: none; }
 
-/* ---------- the ball that rolls along the header as you scroll ---------- */
+/* the ball that rolls along the header as you scroll */
 .progress-ball {
   position: absolute;
   left: 0;
@@ -1094,12 +1053,12 @@ footer img { width: 46px; }
   pointer-events: none;
 }
 
-/* ---------- players walk out of the tunnel (see walkOn() in script.js) ---------- */
+/* players walk out of the tunnel */
 .player { transition: left 0.9s cubic-bezier(0.3, 1.2, 0.5, 1), top 0.9s cubic-bezier(0.3, 1.2, 0.5, 1); }
-.player.star:not(.scored) .face { animation: bob 1.6s ease-in-out infinite; }   /* the projects bounce, asking to be clicked */
+.player.star:not(.scored) .face { animation: bob 1.6s ease-in-out infinite; }
 .ball { animation: roll 4s linear infinite; }
 
-/* ---------- floodlight beams on the cover ---------- */
+/* floodlight beams on the cover */
 .beam {
   position: absolute;
   top: -10%;
@@ -1113,9 +1072,9 @@ footer img { width: 46px; }
 }
 .beam.left { left: 4%; }
 .beam.right { right: 4%; animation-delay: -3s; }
-.cover-main, .cover-letter, .cover-top { position: relative; }   /* stay above the beams */
+.cover-main, .cover-letter, .cover-top { position: relative; }
 
-/* ---------- little reactions on hover ---------- */
+/* little reactions on hover */
 .pill:hover { transform: rotate(-3deg) scale(1.05); }
 .report figure:hover .shot { transform: rotate(-2deg) scale(1.02); }
 .report .shot { transition: transform 0.3s; }
