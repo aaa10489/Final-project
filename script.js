@@ -1,23 +1,12 @@
-/* =========================================================
-   Abdulla's Starting XI · script.js
-   All the JavaScript for the site, in this order:
-   1 sounds (Tone.js) · 2 goal messages + ticker tape
-   3 the squad (all the player content) · 4 intro (p5.js)
-   5 pitch · 6 match reports · 7 penalty shootout
-   8 page controls (kick-off, tabs, shirt, form) · 9 scroll motion
-   ========================================================= */
+/* Abdulla Alzaabi - Starting XI - Final Project */
 
-/* =========================================================
-   SOUNDS · every sound on the site
-   All sounds are made live with Tone.js synths (Week 8b),
-   so there are no audio files to download or credit.
-   ========================================================= */
+/* ===== SOUNDS ===== */
 
 let soundOn = true;
 let sfx = null;   // the synths are built after the first click
 
 function setUpSounds() {
-  if (sfx || typeof Tone === "undefined") return;   // already built, or Tone.js didn't load
+  if (sfx || typeof Tone === "undefined") return;
   Tone.start();
 
   const vibrato = new Tone.Vibrato(18, 0.25).toDestination();
@@ -42,7 +31,7 @@ function setUpSounds() {
   };
 }
 
-// play a named sound (does nothing when sound is off)
+// play a sound by name
 function play(name) {
   if (!soundOn || !sfx) return;
   const now = Tone.now();
@@ -83,11 +72,9 @@ function play(name) {
 }
 
 
-/* =========================================================
-   GOAL MESSAGES · celebration effects used all over the site
-   ========================================================= */
+/* ===== GOAL MESSAGES ===== */
 
-// a message held up like a referee's card (styled in style.css)
+// pop-up message
 let toastTimer;
 function showToast(message, ms = 2200) {
   const toast = document.querySelector("#toast");
@@ -97,7 +84,7 @@ function showToast(message, ms = 2200) {
   toastTimer = setTimeout(() => (toast.hidden = true), ms);
 }
 
-// ticker tape that falls from the top of the screen
+// ticker tape
 function confetti(amount) {
   const colours = ["#f2c230", "#c23b22", "#f4efe2", "#2f5d9e", "#2f8f46"];
   for (let i = 0; i < amount; i++) {
@@ -113,13 +100,7 @@ function confetti(amount) {
 }
 
 
-/* =========================================================
-   SQUAD · all the content for the eleven players
-   x = how far up the pitch (0 = my goal, 100 = their goal)
-   y = how far across it (0 = top touchline, 100 = bottom)
-   star: true marks the four Communications Lab projects,
-   which also get a full match report (see the match reports section)
-   ========================================================= */
+/* ===== SQUAD ===== */
 
 const squad = [
   {
@@ -130,7 +111,7 @@ const squad = [
     goTo: "#dressing-room", linkText: "Into the dressing room →"
   },
 
-  // defenders: the first weeks, where I learned the basics
+  // defenders
   {
     number: 2, name: "30-Min Film", position: "Defender · Week 1",
     x: 24, y: 20,
@@ -151,7 +132,7 @@ const squad = [
     link: "https://aaa10489.github.io/Assignment-2b/", linkText: "See the first page →"
   },
 
-  // midfield: the skills that connected everything
+  // midfield
   {
     number: 5, name: "Storyboard", position: "Midfielder · Week 4",
     x: 46, y: 20,
@@ -171,7 +152,7 @@ const squad = [
     stats: ["Blackmagic camera", "1080p", "Group"]
   },
 
-  // forwards: the four Communications Lab projects
+  // forwards (my 4 projects)
   {
     number: 7, name: "Lucid Dreaming", position: "Forward · Project 1 · Website",
     x: 67, y: 13, star: true, slug: "lucid",
@@ -259,19 +240,7 @@ const squad = [
 ];
 
 
-/* =========================================================
-   INTRO · the stadium intro, drawn with p5.js (Week 10b)
-   It is not a video: every frame is drawn by draw() below.
-   Night stadium -> I run onto the ball -> shoot -> top corner
-   -> GOAL! -> my name comes up.
-
-   How it works:
-   - setup() makes the canvas once and puts it inside #intro
-   - draw() runs about 60 times a second; t is the number of
-     seconds since the intro started, and everything is
-     positioned from t (that is the whole "animation")
-   - noLoop() pauses draw() until the intro starts, loop() runs it
-   ========================================================= */
+/* ===== INTRO ===== */
 
 let introStart = 0;        // millis() when the intro began
 let introOn = false;
@@ -283,7 +252,7 @@ const introEl = document.querySelector("#intro");
 const caption = document.querySelector("#commentary");
 const introTitle = document.querySelector("#intro-title");
 
-// commentary lines and the second they appear
+// [second, subtitle]
 const commentary = [
   [0.2, "Matchday in Abu Dhabi. Floodlights on."],
   [1.4, "Alzaabi picks it up at the edge of the box..."],
@@ -292,7 +261,7 @@ const commentary = [
   [5.6, "Ladies and gentlemen, your Starting XI."]
 ];
 
-// ---------- p5: runs once when the page loads ----------
+// p5: runs once when the page loads
 function setup() {
   const c = createCanvas(windowWidth, windowHeight);
   c.parent("intro");
@@ -318,18 +287,17 @@ function makeCrowd() {
   }
 }
 
-// a 0..1 value for "how far through" a stretch of time we are
+// 0 to 1: how far through a part of the intro we are
 function progress(t, from, length) {
   return constrain((t - from) / length, 0, 1);
 }
 
-// ease in and out, so movement does not look robotic
-// (not called smooth() because p5 already has a smooth() function)
+// ease in and out
 function easeInOut(k) {
   return k * k * (3 - 2 * k);
 }
 
-// ---------- a simple footballer: head, shirt, legs ----------
+// a simple footballer: head, shirt, legs
 function footballer(x, y, s, shirt, step, kicking) {
   push();
   translate(x, y);
@@ -353,7 +321,7 @@ function footballer(x, y, s, shirt, step, kicking) {
   pop();
 }
 
-// ---------- one frame ----------
+// one frame
 function draw() {
   const t = (millis() - introStart) / 1000;
   const horizon = height * 0.45;
@@ -365,14 +333,14 @@ function draw() {
   fill("#16301e");
   rect(0, height * 0.12, width, horizon - height * 0.12);
 
-  // crowd: after the goal they jump faster and higher
+  // crowd
   const party = t > 3.9 ? 1 : 0.25;
   for (const d of crowd) {
     fill(d.c);
     circle(d.x, d.y + sin(t * (t > 3.9 ? 12 : 3) + d.p) * 2.5 * party, 4);
   }
 
-  // floodlights: two flat lamps with a soft glow
+  // floodlights
   for (const fx of [width * 0.08, width * 0.92]) {
     fill(255, 248, 220, 40);
     circle(fx, height * 0.06, width * 0.35);
@@ -380,7 +348,7 @@ function draw() {
     rect(fx - 26, height * 0.05, 52, 14, 7);
   }
 
-  // pitch with mowing stripes (stripes get taller towards us)
+  // pitch stripes
   for (let i = 0; i < 12; i++) {
     const y1 = lerp(horizon, height, pow(i / 12, 1.5));
     const y2 = lerp(horizon, height, pow((i + 1) / 12, 1.5));
@@ -400,7 +368,7 @@ function draw() {
   vertex(cx + width * 0.22, horizon);
   endShape();
 
-  // the goal (wider on phones) and its net, which bulges on impact
+  // goal and net
   const gw = min(width * (width < 700 ? 0.62 : 0.3), 420);
   const gh = gw * 0.34;
   const gx = cx - gw / 2;
@@ -423,7 +391,7 @@ function draw() {
   line(gx, horizon - gh, gx + gw, horizon - gh);
   line(gx + gw, horizon - gh, gx + gw, horizon);
 
-  // the keeper dives, too late
+  // keeper dives
   const dive = easeInOut(progress(t, 3.35, 0.5));
   push();
   translate(lerp(cx, cx + gw * 0.36, dive), horizon - 2 - dive * gh * 0.25);
@@ -431,14 +399,14 @@ function draw() {
   footballer(0, 0, 0.55, "#c23b22", t * 2, false);
   pop();
 
-  // the ball: sits still, then curls into the top corner
+  // the ball
   const start = { x: cx + width * 0.02, y: height * 0.8 };
   const curl = { x: cx + width * 0.34, y: height * 0.42 };
   const k = easeInOut(progress(t, 2.95, 0.95));
   let size = min(width, height) * 0.044;
   let bx = start.x, by = start.y;
   if (t > 2.95) {
-    // a quadratic curve from the spot, bent by "curl", into the corner
+    // quadratic bezier curve
     bx = (1 - k) * (1 - k) * start.x + 2 * (1 - k) * k * curl.x + k * k * target.x;
     by = (1 - k) * (1 - k) * start.y + 2 * (1 - k) * k * curl.y + k * k * target.y;
     size = lerp(size, size * 0.35, k);
@@ -451,7 +419,7 @@ function draw() {
   fill("#f4efe2");
   circle(bx, by, size);
 
-  // me: run in from the bottom left, strike, then slide to the corner flag
+  // me: run, shoot, celebrate
   const run = easeInOut(progress(t, 1.0, 1.9));
   const px = lerp(width * 0.22, start.x - width * 0.045, run);
   const py = lerp(height * 1.08, start.y + 6, run);
@@ -463,7 +431,7 @@ function draw() {
     footballer(px, py, s, "#2f8f46", run < 1 ? t * 14 : 0, t > 2.85 && t < 3.3);
   }
 
-  // after the goal: camera flashes + big GOAL!
+  // camera flashes + GOAL!
   if (t > 3.9) {
     if (random() < 0.5) flashes.push({ x: random(width), y: random(height * 0.14, height * 0.42), life: 1 });
     noStroke();
@@ -491,7 +459,7 @@ function draw() {
     }
   }
 
-  // white flash on impact, then darken behind the title card
+  // flash, then darken
   noStroke();
   if (t > 3.9 && t < 4.15) {
     fill(255, 255, 255, 150 * (1 - (t - 3.9) / 0.25));
@@ -510,7 +478,7 @@ function draw() {
   once("title", 5.8, t, () => introTitle.classList.add("show"));
 }
 
-// run fn the first time t passes "at"
+// run something once when t reaches "at"
 function once(key, at, t, fn) {
   if (t >= at && !fired[key]) {
     fired[key] = true;
@@ -518,7 +486,7 @@ function once(key, at, t, fn) {
   }
 }
 
-// ---------- start and finish (called from the page controls section / buttons) ----------
+// start and finish
 function startIntro() {
   document.body.classList.add("locked");
   introEl.hidden = false;
@@ -542,11 +510,7 @@ document.querySelector("#skip-intro").addEventListener("click", () => { play("ti
 document.querySelector("#enter-stadium").addEventListener("click", () => { play("whistle"); endIntro(); });
 
 
-/* =========================================================
-   PITCH · the Starting XI pitch
-   Click a player: the ball is passed to them and their card
-   opens. Each of the four projects you open counts as a goal.
-   ========================================================= */
+/* ===== PITCH ===== */
 
 const field = document.querySelector("#pitch-field");
 const ball = document.querySelector("#ball");
@@ -554,19 +518,18 @@ const card = document.querySelector("#player-card");
 const backdrop = document.querySelector("#card-backdrop");
 let goals = 0;
 
-// is the screen phone-sized? (same 640px as the media query in style.css)
+// is it a phone?
 function isPhone() {
   return window.innerWidth <= 640;
 }
 
-// on phones the pitch stands up, so x and y swap
+// phone: swap x and y
 function spot(p) {
   if (isPhone()) return { left: p.y, top: 100 - p.x };
   return { left: p.x, top: p.y };
 }
 
-// ---------- put the eleven players on the pitch ----------
-// For each player in the squad section, make a <button> and add it to the pitch.
+// put the eleven players on the pitch
 squad.forEach(p => {
   const btn = document.createElement("button");
   btn.className = "player";
@@ -574,7 +537,7 @@ squad.forEach(p => {
   if (p.keeper) btn.classList.add("keeper");
   btn.setAttribute("aria-label", "#" + p.number + " " + p.name);
 
-  // the round magnet (a number, or the crest for projects) + the name tag
+  // number or crest + name tag
   btn.innerHTML = `<span class="face">${p.star ? "" : p.number}</span><span class="name">${p.name}</span>`;
   if (p.crest) btn.querySelector(".face").style.backgroundImage = `url(${p.crest})`;
 
@@ -584,8 +547,7 @@ squad.forEach(p => {
   field.appendChild(btn);
 });
 
-// move every player to their spot (again when the window is resized).
-// Before kick-off they all wait in the tunnel, just below the pitch.
+// move every player to their spot
 let walkedOn = false;
 function placePlayers() {
   squad.forEach(p => {
@@ -597,15 +559,13 @@ function placePlayers() {
 placePlayers();
 window.addEventListener("resize", placePlayers);
 
-// called by the scroll motion section when the pitch scrolls into view:
-// the players run out one after another (the CSS transition does the running)
+// players run onto the pitch
 function walkOn() {
   if (walkedOn) return;
   walkedOn = true;
   squad.forEach((p, i) => (p.el.style.transitionDelay = i * 0.09 + "s"));
   placePlayers();
   play("whistle");
-  // after they arrive, remove the delay so later moves happen straight away
   setTimeout(() => squad.forEach(p => (p.el.style.transitionDelay = "0s")), 2000);
 }
 
@@ -614,7 +574,7 @@ function moveBall(left, top) {
   ball.style.top = top + "%";
 }
 
-// ---------- pass the ball, then open the card ----------
+// pass the ball, then open the card
 function passTo(p) {
   const s = spot(p);
   play("kick");
@@ -623,7 +583,7 @@ function passTo(p) {
 }
 
 function openCard(p) {
-  // number circle, or the crest for the four projects
+  // number or crest
   const number = document.querySelector("#card-number");
   number.classList.toggle("crest", Boolean(p.crest));
   number.innerHTML = p.crest ? `<img src="${p.crest}" alt="">` : p.number;
@@ -640,7 +600,7 @@ function openCard(p) {
     img.alt = "Screenshot of " + p.name;
   }
 
-  // main button: the project itself, or a jump to the dressing room
+  // main button
   const link = document.querySelector("#card-link");
   link.hidden = !(p.link || p.goTo);
   link.href = p.link || p.goTo || "#";
@@ -648,7 +608,7 @@ function openCard(p) {
   link.target = p.link ? "_blank" : "_self";
   link.onclick = p.goTo ? closeCard : null;
 
-  // second button: the match report further down the page
+  // match report button
   const more = document.querySelector("#card-report");
   more.hidden = !p.report;
   more.href = "#report-" + p.slug;
@@ -674,17 +634,17 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") closeCard();
 });
 
-// ---------- goals: open all four projects to win ----------
+// goals: open all four projects to win
 function scoreGoal(p) {
   p.scored = true;
   p.el.classList.add("scored");
   goals++;
 
-  // update the scoreboard and make the number flash
+  // update the scoreboard
   const goalsEl = document.querySelector("#goals");
   goalsEl.textContent = goals;
   goalsEl.classList.remove("pop");
-  void goalsEl.offsetWidth;          // trick to restart a CSS animation
+  void goalsEl.offsetWidth;
   goalsEl.classList.add("pop");
 
   play("goal");
@@ -701,21 +661,18 @@ function scoreGoal(p) {
 }
 
 
-/* =========================================================
-   MATCH REPORTS · writes a newspaper-style match report for
-   each project, using the information in the squad section
-   ========================================================= */
+/* ===== MATCH REPORTS ===== */
 
 const reportsBox = document.querySelector("#reports-list");
 
-// only the four projects have a "report" in the squad section
+// only the four projects have a report
 squad.filter(p => p.report).forEach(p => {
   const r = p.report;
   const article = document.createElement("article");
   article.className = "report " + p.slug;
   article.id = "report-" + p.slug;
 
-  // the facts become rows of a definition list (<dt> label, <dd> value)
+  // facts list
   const facts = r.facts.map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`).join("");
 
   article.innerHTML = `
@@ -740,12 +697,7 @@ squad.filter(p => p.report).forEach(p => {
 });
 
 
-/* =========================================================
-   SHOOTOUT · penalty shootout
-   Five penalties. Click where you want to shoot. The keeper
-   guesses a side; top corners are too high for him to reach.
-   Every goal unlocks one skill I picked up this semester.
-   ========================================================= */
+/* ===== SHOOTOUT ===== */
 
 const goalmouth = document.querySelector("#goalmouth");
 const gk = document.querySelector("#gk");
@@ -809,7 +761,7 @@ goalmouth.addEventListener("click", e => {
   }, 450);
 });
 
-// put the ball back on the spot and the keeper back in the middle
+// reset the ball and keeper
 function resetShot() {
   shotBall.style.transition = "none";
   shotBall.style.left = "50%";
@@ -844,28 +796,23 @@ againBtn.addEventListener("click", () => {
 });
 
 
-/* =========================================================
-   PAGE CONTROLS · everything that ties the page together:
-   kick-off, sound button, scoreboard clock, tabs,
-   keepy-uppies, the shirt and the transfer form
-   ========================================================= */
+/* ===== PAGE CONTROLS ===== */
 
-// ---------- kick-off: the first click turns sound on and starts the intro ----------
-// (browsers only allow sound after the visitor has clicked something)
+// kick-off
 const kickoffScreen = document.querySelector("#kickoff");
 function kickOff(withSound) {
   setUpSounds();
   setSound(withSound);
   kickoffScreen.classList.add("gone");
-  startIntro();                 // in the intro section
+  startIntro();
 }
 document.querySelector("#kickoff-btn").addEventListener("click", () => kickOff(true));
 document.querySelector("#kickoff-quiet").addEventListener("click", () => kickOff(false));
 
-// ---------- sound on / off ----------
+// sound on / off
 const soundBtn = document.querySelector("#sound-btn");
 function setSound(on) {
-  soundOn = on;                 // soundOn lives in the sounds section
+  soundOn = on;
   soundBtn.textContent = on ? "Sound: on" : "Sound: off";
 }
 soundBtn.addEventListener("click", () => {
@@ -874,7 +821,7 @@ soundBtn.addEventListener("click", () => {
   play("tick");
 });
 
-// ---------- the match minute: Abu Dhabi time squeezed into 90 minutes ----------
+// match minute (Abu Dhabi time out of 90)
 function updateMinute() {
   const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Dubai" }));
   const minute = (now.getHours() * 60 + now.getMinutes()) % 90 + 1;
@@ -883,8 +830,7 @@ function updateMinute() {
 updateMinute();
 setInterval(updateMinute, 30000);   // check again every 30 seconds
 
-// ---------- highlight the tab of the section you are looking at ----------
-// On every scroll, find the last section whose top has passed the middle of the screen.
+// highlight the tab of the section you are looking at
 const tabs = document.querySelectorAll(".tab");
 const sections = document.querySelectorAll("main > section[id]");
 function highlightTab() {
@@ -898,7 +844,7 @@ window.addEventListener("scroll", highlightTab);
 highlightTab();
 tabs.forEach(tab => tab.addEventListener("click", () => play("tick")));
 
-// ---------- cover: keepy-uppies with the bouncing ball ----------
+// cover: keepy-uppies with the bouncing ball
 const juggleBall = document.querySelector("#juggle-ball");
 const juggleCount = document.querySelector("#juggle-count");
 let keepyUps = 0;
@@ -912,15 +858,14 @@ juggleBall.addEventListener("click", () => {
   }
 });
 
-// ---------- dressing room: flip the shirt ----------
+// dressing room: flip the shirt
 const shirt = document.querySelector("#shirt");
 shirt.addEventListener("click", () => {
   shirt.classList.toggle("flipped");
   play("tick");
 });
 
-// ---------- transfer window: the form writes an email ----------
-// A "mailto:" link opens the visitor's email app with the subject and text filled in.
+// transfer form
 document.querySelector("#offer-form").addEventListener("submit", e => {
   e.preventDefault();           // stop the page from reloading
   const name = document.querySelector("#offer-name").value.trim();
@@ -937,18 +882,9 @@ document.querySelector("#offer-form").addEventListener("submit", e => {
 });
 
 
-/* =========================================================
-   SCROLL MOTION · makes the page move while you scroll
-   Uses one "scroll" event listener (Weeks 3-4: events).
-   - elements with class "reveal" get the class "in" once
-     they come onto the screen (style.css does the sliding)
-   - numbers with data-count count up from 0
-   - the ball on the header rolls along as you scroll
-   - the players walk onto the pitch when you reach it
-   ========================================================= */
+/* ===== SCROLL MOTION ===== */
 
-// the match reports are made by the match reports section, so give them their slide-in classes here:
-// the photo comes in from one side and the text from the other
+// slide-in classes for the match reports
 document.querySelectorAll(".report").forEach((report, i) => {
   const photo = report.querySelector("figure");
   const text = report.querySelector(".report-body > div");
@@ -958,7 +894,7 @@ document.querySelectorAll(".report").forEach((report, i) => {
   text.style.setProperty("--delay", "0.15s");
 });
 
-// stagger groups: each child waits a little longer than the one before
+// stagger the delays
 document.querySelectorAll(".stagger").forEach(group => {
   [...group.children].forEach((child, i) => {
     child.classList.add("reveal");
@@ -966,7 +902,7 @@ document.querySelectorAll(".stagger").forEach(group => {
   });
 });
 
-// ---------- count a number up from 0 ----------
+// count a number up from 0
 function countUp(el) {
   const target = Number(el.dataset.count);
   let n = 0;
@@ -976,12 +912,12 @@ function countUp(el) {
     play("tick");
     if (n >= target) {
       clearInterval(timer);
-      el.classList.add("done");     // little thump at the end (style.css)
+      el.classList.add("done");     // little thump at the end
     }
-  }, 900 / target);                 // bigger numbers count faster, all finish in ~1s
+  }, 900 / target);                 // all finish in about 1 second
 }
 
-// ---------- check everything on every scroll ----------
+// check everything on every scroll
 const revealItems = document.querySelectorAll(".reveal");
 const progressBall = document.querySelector("#progress-ball");
 const pitchBox = document.querySelector("#pitch-field");
@@ -997,13 +933,13 @@ function onScroll() {
     }
   });
 
-  // roll the header ball: 0 at the top of the page, 1 at the bottom
+  // roll the header ball
   const progress = window.scrollY / (document.body.scrollHeight - window.innerHeight);
   progressBall.style.left = progress * (window.innerWidth - 26) + "px";
   progressBall.style.rotate = progress * 1440 + "deg";
 
-  // players walk out when the pitch is halfway up the screen
-  if (pitchBox.getBoundingClientRect().top < window.innerHeight * 0.6) walkOn();   // walkOn() is in the pitch section
+  // players walk out
+  if (pitchBox.getBoundingClientRect().top < window.innerHeight * 0.6) walkOn();
 }
 
 window.addEventListener("scroll", onScroll);
