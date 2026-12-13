@@ -7,9 +7,7 @@
   <meta name="description" content="Abdulla Alzaabi's Communications Lab portfolio, made like a matchday programme.">
   <link rel="icon" href="assets/club-crest.svg">
 
-  <!-- Fonts from Google Fonts: Anton (headlines), Space Mono (labels), Caveat (handwritten notes),
-       Fredoka (the news ticker).
-       Body text is Times New Roman, which every computer already has. -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500&family=Fredoka:wght@600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -18,9 +16,7 @@
 </head>
 <body class="locked">
 
-  <!-- ============ 1. KICK-OFF: a match ticket ============
-       Browsers only allow sound after a click, so this first
-       click switches the audio on and starts the intro. -->
+  <!-- KICK-OFF -->
   <div id="kickoff" class="kickoff">
     <div class="ticket">
       <img src="assets/club-crest.svg" alt="Alzaabi FC crest">
@@ -33,7 +29,7 @@
     </div>
   </div>
 
-  <!-- ============ 2. STADIUM INTRO (p5.js draws it, see the intro section of script.js) ============ -->
+  <!-- INTRO -->
   <div id="intro" class="intro" hidden>
     <p id="commentary" class="commentary"></p>
     <button id="skip-intro" class="pill skip">Skip intro</button>
@@ -45,7 +41,7 @@
     </div>
   </div>
 
-  <!-- ============ HEADER: name, tabs, scoreboard + ticker ============ -->
+  <!-- HEADER -->
   <header class="site-head">
     <div class="topbar">
       <a href="#home" class="logo"><img src="assets/club-crest.svg" alt="">Alzaabi FC</a>
@@ -59,16 +55,16 @@
       </nav>
 
       <div class="topbar-right">
-        <!-- the first number goes up each time you open one of the four projects -->
+
         <div class="scoreboard" aria-live="polite">ABD <b id="goals">0</b>–<b>0</b> BUGS · <span id="minute">1'</span></div>
         <button id="sound-btn" class="sound-btn">Sound: on</button>
       </div>
     </div>
 
-    <!-- this ball rolls along the bottom of the header as you scroll (script.js) -->
+
     <img id="progress-ball" class="progress-ball" src="assets/ball.svg" alt="">
 
-    <!-- the text is written twice so the loop never shows a gap -->
+    <!-- written twice so the loop has no gap -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
         <span><b>BREAKING</b>Alzaabi signs for Communications Lab</span><img src="assets/ball.svg" alt="">
@@ -88,9 +84,9 @@
   </header>
 
   <main>
-    <!-- ============ 3. COVER: the front of the matchday programme ============ -->
+    <!-- COVER -->
     <section id="home" class="cover">
-      <!-- two floodlight beams sweeping across (style.css) -->
+      <!-- floodlights -->
       <div class="beam left"></div>
       <div class="beam right"></div>
 
@@ -107,7 +103,7 @@
         <p class="cover-sub label">Season review · NYU Abu Dhabi · IM-UH 1011</p>
       </div>
 
-      <!-- like the manager's letter at the front of a real programme -->
+
       <div class="cover-letter">
         <p class="label">A word from the captain</p>
         <p>I'm Abdulla, a second-year Computer Science student at NYU Abu Dhabi. I watch a lot of football and a lot of films. This semester was the first time I made things instead of just watching them: a website, a comic, a sound piece and a film.</p>
@@ -119,12 +115,12 @@
         </div>
       </div>
 
-      <!-- click the ball to do keepy-uppies -->
+      <!-- keepy-uppies -->
       <img id="juggle-ball" class="juggle" src="assets/ball.svg" alt="A ball. Click it to do keepy-uppies">
       <p class="juggle-note note">click the ball<span id="juggle-count" class="juggle-count"></span></p>
     </section>
 
-    <!-- ============ 4. THE PITCH ============ -->
+    <!-- THE PITCH -->
     <section id="pitch" class="section pitch-section">
       <div class="section-head reveal">
         <p class="label">Team sheet</p>
@@ -142,20 +138,20 @@
           <div class="line goal goal-left"></div>
           <div class="line goal goal-right"></div>
 
-          <!-- coach's notes on the board -->
+          <!-- coach notes -->
           <p class="board-note note note-stars"><img src="assets/arrow.svg" alt="">the four projects</p>
           <p class="board-note note note-keeper">that's me</p>
 
-          <!-- the ball travels to whichever player you pick -->
+
           <img class="ball" id="ball" src="assets/ball.svg" alt="">
 
-          <!-- players are added here by script.js -->
+          <!-- players added in script.js -->
         </div>
         <p class="formation label reveal">Formation 1-3-3-4 · all four projects up front</p>
       </div>
     </section>
 
-    <!-- ============ 5. MATCH REPORTS (written by script.js) ============ -->
+    <!-- MATCH REPORTS -->
     <section id="reports" class="section">
       <div class="section-head reveal">
         <p class="label">The back pages</p>
@@ -165,13 +161,13 @@
       <div id="reports-list" class="reports"></div>
     </section>
 
-    <!-- ============ 6. SEASON STATS ============ -->
+    <!-- SEASON STATS -->
     <section id="season" class="section">
       <div class="section-head reveal">
         <p class="label">Fall 2026</p>
         <h2>Season stats</h2>
       </div>
-      <!-- the numbers count up when they scroll into view (script.js) -->
+
       <div class="stats stagger">
         <div class="stat"><b data-count="4">0</b>projects</div>
         <div class="stat"><b data-count="15">0</b>weeks</div>
@@ -181,7 +177,7 @@
       </div>
     </section>
 
-    <!-- ============ 7. PENALTY SHOOTOUT (script.js) ============ -->
+    <!-- PENALTY SHOOTOUT -->
     <section id="penalties" class="section">
       <div class="section-head reveal">
         <p class="label">Your turn</p>
@@ -210,7 +206,7 @@
       </div>
     </section>
 
-    <!-- ============ 8. DRESSING ROOM (about me) ============ -->
+    <!-- DRESSING ROOM -->
     <section id="dressing-room" class="section">
       <div class="section-head reveal">
         <p class="label">Behind the scenes</p>
@@ -219,7 +215,7 @@
 
       <div class="room">
         <div class="locker reveal from-left">
-          <!-- click the shirt to flip it -->
+
           <button class="shirt" id="shirt" aria-label="Flip the shirt">
             <span class="shirt-inner">
               <span class="shirt-front">
@@ -258,7 +254,7 @@
       </div>
     </section>
 
-    <!-- ============ 9. TRANSFER WINDOW (contact) ============ -->
+    <!-- TRANSFER WINDOW -->
     <section id="transfer" class="section">
       <div class="section-head reveal">
         <p class="label">Contact</p>
@@ -292,7 +288,7 @@
     </section>
   </main>
 
-  <!-- ============ FOOTER + CREDITS ============ -->
+  <!-- FOOTER + CREDITS -->
   <footer>
     <img src="assets/club-crest.svg" alt="">
     <p>Made by Abdulla Alzaabi for Communications Lab (IM-UH 1011) with Prof. Jack B. Du, NYU Abu Dhabi, Fall 2026.</p>
@@ -308,7 +304,7 @@
     </details>
   </footer>
 
-  <!-- ============ PLAYER CARD (filled in by script.js) ============ -->
+  <!-- PLAYER CARD -->
   <div id="card-backdrop" class="backdrop" hidden></div>
   <article id="player-card" class="player-card" hidden aria-modal="true" role="dialog" aria-labelledby="card-title">
     <div class="card-band">
@@ -330,10 +326,10 @@
     </div>
   </article>
 
-  <!-- goal / full-time messages -->
+
   <div id="toast" class="toast" hidden></div>
 
-  <!-- p5.js (Week 10b) for the intro, Tone.js (Week 8b) for sounds, then my script -->
+  <!-- p5.js, Tone.js, my script -->
   <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
   <script src="https://unpkg.com/tone@14.7.77/build/Tone.js"></script>
   <script src="script.js"></script>
